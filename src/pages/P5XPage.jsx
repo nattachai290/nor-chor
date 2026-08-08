@@ -5693,7 +5693,7 @@ export default function P5XPage() {
                     Object.keys(msBonus).forEach(k => { all[k] = (all[k]||0) + msBonus[k] })
                     return all
                   }
-                  const base0 = applyMs(computeStats(currentChar, selectedWeaponIdx ?? 0, 0))
+                  const base0 = applyMs(computeStats(currentChar, selectedWeaponIdx ?? 0, weaponRefine))
                   const base6 = applyMs(computeStats(currentChar, selectedWeaponIdx ?? 0, 6))
                   const lv80all2 = Array.isArray(currentChar.baseStatsLv80)
                     ? currentChar.baseStatsLv80
@@ -5729,7 +5729,7 @@ export default function P5XPage() {
                           )
                         })}
                       </div>
-                      <div className="req-note">มีแล้ว = set + weapon (0★) + hidden ability{charStage?.includes('M5') ? ' + Mindscape bonus' : ''}.</div>
+                      <div className="req-note">มีแล้ว = set + weapon ({weaponRefine}★) + hidden ability{charStage?.includes('M5') ? ' + Mindscape bonus' : ''}.</div>
                     </div>
                   )
                 })()}
