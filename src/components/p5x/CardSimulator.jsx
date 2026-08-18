@@ -209,7 +209,7 @@ export default function CardSimulator({
             label,
             t1: tiers[0],
             unit: subUnit(label),
-          })).filter(o => o.key)
+          })).filter(o => o.key).filter((o, i, arr) => arr.findIndex(x => x.key === o.key) === i)
 
           return (
             <div key={slot.id} className="sim-card-block">
